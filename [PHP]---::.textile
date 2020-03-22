@@ -21,7 +21,7 @@ static function 메소드(가인수) {...}
 
 그럼 이도 실제 예제를 보도록 하자.
 
-<?php
+< ?php
 class TextModify {
     static private $header = "<b>";
     static private $footer = "</b>";
@@ -50,28 +50,28 @@ if ($_POST != null){
     $str = $_POST['text1'];
 }
 ?>
-<!DOCTYPE html>
-<html lang="ko">
-    <head> 
-        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /> 
-        <title>sample page</title>
-    </head>
-    <body>
-        <h1>
-        <?php
+< !DOCTYPE html>
+< html lang="ko">
+    < head> 
+        < meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /> 
+        < title>sample page</title>
+    < /head>
+    < body>
+        < h1>
+        <? php
         TextModify::writeRenderText('Hello PHP!');
         ?>
-        </h1>
-        <p><?php TextModify::writeRenderText('여기에 PHP라는 문자를 포함한 문장을 써주세요.'); ?></p>
-        <hr>
-        <p><?php TextModify::writeRenderText($str); ?></p>
-        <form method="post" action="./index.php">
-            <textarea name="text1" cols="40" rows="5"><?php echo $str; ?></textarea>
-            <br><input type="submit">
-        </form>
-        <hr>
-    </body>
-</html>
+        < /h1>
+        < p><? php TextModify::writeRenderText('여기에 PHP라는 문자를 포함한 문장을 써주세요.'); ?></p>
+        < hr>
+        < p><? php TextModify::writeRenderText($str); ?></p>
+        < form method="post" action="./index.php">
+            < textarea name="text1" cols="40" rows="5"><? php echo $str; ?></textarea>
+            < br>< input type="submit">
+        < /form>
+        < hr>
+    < /body>
+< /html>
 위 예제는 먼저번 예제인 TextModify 클래스를 클래스 메소드와 클래스 필드를 이용하는 형태로 다시 작성한 것이다. 여기에서는 PHP라는 텍스트를 2배의 글꼴 크기로 표시하고 있다.
 
 이 예에서는 setTagData에 끼워 넣는 전후의 태그를 설정하고, setFind으로 검색 문자를 설정한다.
