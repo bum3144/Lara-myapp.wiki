@@ -55,7 +55,9 @@ $ php artisan tinker
 
 - 쿼리 문장의 끝은 get(), first(), find(), pluck(), insert(), delete(), update() 와 같은 메서드를 사용한다.  
 
-# 데이터 조회 - get(array $columns = ['*']) 메서드를 이용해서 레코드를 조회해 보자
+# 데이터 조회 
+
+- get(array $columns = ['*']) 메서드를 이용해서 레코드를 조회해 보자
 
 >>> DB::table('posts')->get();
 => Illuminate\Support\Collection {#3004
@@ -72,4 +74,66 @@ $ php artisan tinker
        },
      ],
    }
+
+- first(array $columns = ['*']), find(int $id, array $columns = ['*']) 메서드를 이용하면 인스턴스를 조회할 수 있다
+
+>>> DB::table('posts')->first();
+=> {#3014
+     +"id": 1,
+     +"title": "Hello Database",
+     +"body": "Greetings from Tinker",
+   }
+
+>>> DB::table('posts')->find(2);
+=> {#3013
+     +"id": 2,
+     +"title": "Ola Database",
+     +"body": "Saludos de Tinker",
+   }
+
+- 원하는 열만 조회할 때는 get(['id', 'title']) 처럼 사용하거나, table('posts')->select(['id', 'title'])->... 처럼 사용할 수 있다.
+
+# 조건절
+
+- where(string|array|\Closure $column, string $operator = null, mixed $value = null) 메서드로 쿼리 조건을 정의 할 수있다.
+
+>>> DB::table('posts')->where('id', '=', 1)->get();
+>>> DB::table('posts')->where('id',1)->get();
+>>> DB::table('posts')->whereId(1)->get();
+>>> DB::table('posts')->where(function ($query){$query->where('id', 1);})->get();
+=> Illuminate\Support\Collection {#3022
+     all: [
+       {#3026
+         +"id": 1,
+         +"title": "Hello Database",
+         +"body": "Greetings from Tinker",
+       },
+     ],
+   }
+
+모드 같은 결과를 반환한다.  
+
+- where() 메서드의 두번째 인자인 연산자가 등호(=)일 때는 생략 가능하다.
+
+- whereId()는 동적 메서드다. 대등 조건에서만 사용할 수 있고, 비교 기준이 되는 열을 camel case로 붙인다. 예로) 열이름이 created_at 이라면 whereCreatedAt 이란 메서드 이름을 쓸 수 있다.
+
+- 복잡한 조건 연산을 할 때 클로저를 이용할 수도 있다.
+
+# 다른 메서드
+
+- insert(array $value) - 새 레코드 삽입
+
+- update(array $value) - ['column' => 'value'] 처럼 연관 배열 인자를 넘겨 데이터를 변경한다.
+
+- delete(int $id) - $id에 해당하는 레코드 삭제
+
+- pluck(string $column, string $key = null) - 인자로 지정한 열의 값으로 구성된 컬렉션(collection)을 조회한다.
+
+- limit(int $value) - 한 번에 조회할 레코드 개수를 제한한다.
+
+- orderBy(string $column, string $direction = 'asc') - 조회 결과를 정렬한다. $direction에 허용한 값은 'asc' 또는 'desc'다
+
+- conut(), distinct(), select(DB::raw('count(*) as cnt')), join(), union(), whereNull(), whereNotNull(), having(), groupBy() 등 웬만한 SQL 문장은 쿼리 빌더로 표현할 수 있다.
+
+
 
