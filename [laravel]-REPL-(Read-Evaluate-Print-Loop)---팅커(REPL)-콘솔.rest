@@ -1,0 +1,75 @@
+
+REPL (Read-Evaluate-Print-Loop) - 팅커(REPL) 콘솔
+사용 예)
+
+$ php artisan tinker
+
+>>> DB::select('select * from posts');
+
+- 데이터 삽입
+
+>>> DB::insert('INSERT INTO posts(title, body) VALUES(?, ?)', ['Hello Database', 'Greetings from Tinker']);
+=> true
+>>> DB::insert('INSERT INTO posts(title, body) VALUES(?, ?)', ['Ola Database', 'Saludos de Tinker']);
+=> true
+
+
+- 눈여겨볼 부분은 첫 번째로 DB::insert(array $values) 문법과 SQL 문법에 포함된 물음표(?)다.
+- DB는 라라벨의 특수한 문법인 파사드(Facade)라 한다. insert는 메서드 이름이다.
+- 물음표는 PDO::prepare()의 인자를 바인딩하는 문법이다. 사용자 입력값 등을 깨끗하게 세탁한 후 SQL 문장에 바인딩함으로써 SQL 삽입(Injection) 같은 공격을 원천적으로 차단하기 위해서다. 
+
+- 데이터 조회 
+
+>>> $posts = DB::select('SELECT * FROM posts');
+=> [
+     {#3019
+       +"id": 1,
+       +"title": "Hello Database",
+       +"body": "Greetings from Tinker",
+     },
+     {#3000
+       +"id": 2,
+       +"title": "Ola Database",
+       +"body": "Saludos de Tinker",
+     },
+   ]
+
+>>> $posts[0]->title;
+=> "Hello Database"
+
+- 배열 형태를 갖는 컬렉션이 반환됐다
+
+- 컬렉션이 아니라 단일 데이터 인스턴스를 얻으려면 selectOne() 메서드를 이용한다.
+>>> $post = DB::selectOne('SELECT * FROM posts WHERE id = ?', [1]);
+=> {#3023
+     +"id": 1,
+     +"title": "Hello Database",
+     +"body": "Greetings from Tinker",
+   }
+
+[[ 쿼리 빌더 ]]
+
+- 쿼리빌더는 SQL 문장을 PHP 클래스 문법으로 쓴 것이다  
+
+- DB::table('posts')와 같이 무조건 table(string $table) 메서드로 시작해야 한다.  
+
+- 쿼리 문장의 끝은 get(), first(), find(), pluck(), insert(), delete(), update() 와 같은 메서드를 사용한다.  
+
+# 데이터 조회 - get(array $columns = ['*']) 메서드를 이용해서 레코드를 조회해 보자
+
+>>> DB::table('posts')->get();
+=> Illuminate\Support\Collection {#3004
+     all: [
+       {#3002
+         +"id": 1,
+         +"title": "Hello Database",
+         +"body": "Greetings from Tinker",
+       },
+       {#3011
+         +"id": 2,
+         +"title": "Ola Database",
+         +"body": "Saludos de Tinker",
+       },
+     ],
+   }
+
