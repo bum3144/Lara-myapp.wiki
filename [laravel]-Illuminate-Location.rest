@@ -1,0 +1,18 @@
+
+Illuminate is located in **/vendor/laravel/framework/src/Illuminate**
+
+
+ex) trait->validate()  
+
+/vendor/laravel/framework/src/Illuminate/Foundation/Validation/ValidatesRequests.php
+
+trait ValidatesRequests
+{
+
+    public function validate(Request $request, array $rules,
+                             array $messages = [], array $customAttributes = [])
+    {
+        return $this->getValidationFactory()->make(
+            $request->all(), $rules, $messages, $customAttributes
+        )->validate();
+    }
