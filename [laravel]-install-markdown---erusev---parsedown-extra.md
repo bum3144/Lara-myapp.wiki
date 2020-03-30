@@ -6,3 +6,6 @@ $ composer require "erusev/parsedown-extra: ~0.8.0"
 > _./composer.json has been updated_  
 > _Loading composer repositories with package information_  
 > _Updating dependencies (including require-dev)_  
+> Package operations: 2 installs, 0 updates, 0 removals
+>   - Installing erusev/parsedown (1.7.4): Downloading (100%)         
+>   - Installing erusev/parsedown-extra (0.8.1): Downloading (100%)
