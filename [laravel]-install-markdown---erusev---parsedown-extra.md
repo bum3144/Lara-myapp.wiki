@@ -1,0 +1,8 @@
+erusev/parsedown-extra v0.8.0  
+An extension of Parsedown that adds support for Markdown Extra.  
+[git markdown-extra](https://github.com/erusev/parsedown-extra)
+
+$ composer require "erusev/parsedown-extra: ~0.8.0"  
+> _./composer.json has been updated_  
+> _Loading composer repositories with package information_  
+> _Updating dependencies (including require-dev)_  
